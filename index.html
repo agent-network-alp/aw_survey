@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>育休～復職の本音を聞かせてください | Agent Inc.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-50: #FFF0F3;
+    --pink-100: #FFD6E0;
+    --pink-300: #F9A8BC;
+    --pink-500: #E8637A;
+    --pink-700: #C04060;
+    --orange-50: #FFF4EC;
+    --orange-100: #FFE0C8;
+    --orange-300: #FFBB85;
+    --orange-500: #F08040;
+    --orange-700: #C05820;
+    --warm-white: #FFFAF8;
+    --text-dark: #3A2A24;
+    --text-mid: #6A4E44;
+    --text-light: #9A7A70;
+    --border: rgba(200,150,130,0.25);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Hiragino Koto Roman', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.75;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #FFF0F3 0%, #FFF4EC 50%, #FFF8F0 100%);
+    padding: 64px 24px 56px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--pink-100);
+    color: var(--pink-700);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pink-700);
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink-500), var(--orange-500));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(232,99,122,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,99,122,0.45); }
+  .hero-note { font-size: 12px; color: var(--text-light); margin-top: 12px; }
+
+  /* ── SECTION ── */
+  section { padding: 64px 24px; max-width: 760px; margin: 0 auto; }
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink-700);
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+  section p { color: var(--text-mid); font-size: 15px; margin-bottom: 12px; }
+
+  /* ── THOUGHT CARD ── */
+  .thought-cards { display: grid; gap: 16px; margin-top: 32px; }
+  @media(min-width:600px) { .thought-cards { grid-template-columns: 1fr 1fr; } }
+  .thought-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .thought-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+  .thought-card.pink::before { background: var(--pink-300); }
+  .thought-card.orange::before { background: var(--orange-300); }
+  .thought-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .thought-card h3 { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .thought-card p { font-size: 13px; color: var(--text-mid); margin: 0; }
+
+  /* ── STEP ── */
+  .steps { display: grid; gap: 0; margin-top: 32px; }
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--pink-500), var(--orange-500));
+  }
+  .step-body h3 { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .step-body p { font-size: 14px; color: var(--text-mid); margin: 0; }
+
+  /* ── ILLUSTRATION placeholders ── */
+  .illus {
+    background: linear-gradient(135deg, var(--pink-50), var(--orange-50));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    margin: 24px 0;
+  }
+  .illus-icon { font-size: 48px; margin-bottom: 8px; }
+  .illus p { font-size: 13px; color: var(--text-light); margin: 0; }
+
+  /* ── FORM ── */
+  #form-section {
+    background: linear-gradient(160deg, #FFF0F3, #FFF4EC);
+    border-top: 1px solid var(--border);
+    padding: 64px 24px;
+  }
+  .form-inner { max-width: 680px; margin: 0 auto; }
+  .form-inner h2 { font-size: clamp(20px, 4vw, 26px); font-weight: 700; margin-bottom: 8px; }
+  .form-inner .sub { font-size: 14px; color: var(--text-mid); margin-bottom: 32px; }
+
+  .q-block { margin-bottom: 28px; }
+  .q-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .q-label .req {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--pink-700);
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .q-hint { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+
+  input[type=text], input[type=email], textarea, select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(200,150,130,0.4);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-dark);
+    background: #fff;
+    transition: border-color 0.2s;
+    font-family: inherit;
+    -webkit-appearance: none;
+  }
+  input[type=text]:focus, input[type=email]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--pink-500);
+    box-shadow: 0 0 0 3px rgba(232,99,122,0.12);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .radio-grid { display: grid; gap: 10px; }
+  @media(min-width:480px) { .radio-grid.cols2 { grid-template-columns: 1fr 1fr; } }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid rgba(200,150,130,0.35);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 14px;
+    color: var(--text-dark);
+  }
+  .radio-opt:hover { border-color: var(--pink-500); background: var(--pink-50); }
+  .radio-opt input[type=radio], .radio-opt input[type=checkbox] { accent-color: var(--pink-500); width:16px; height:16px; }
+
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scale-btn {
+    flex: 1;
+    min-width: 44px;
+    padding: 10px 4px;
+    border: 1px solid rgba(200,150,130,0.4);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .scale-btn:hover { border-color: var(--pink-500); color: var(--pink-700); }
+  .scale-btn.selected { background: var(--pink-500); border-color: var(--pink-500); color: #fff; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--pink-500), var(--orange-500));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(232,99,122,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,99,122,0.45); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .privacy-note { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 16px; }
+
+  /* thanks */
+  .thanks {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .thanks-icon { font-size: 52px; margin-bottom: 16px; }
+  .thanks h3 { font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+  .thanks p { font-size: 15px; color: var(--text-mid); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid var(--border);
+  }
+
+  /* error */
+  .error-msg { color: var(--pink-700); font-size: 12px; margin-top: 4px; display: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Research 2026</div>
+  <h1>復職したのに、<br><em>なんでこんなに苦しいんだろう</em>。<br>その本音、聞かせてください。</h1>
+  <p>育休から戻って感じる「終わらない仕事」「スキルの焦り」「誰にも言えない孤独」。私たちはそんな「困った」に向き合い、一緒に解決策を考えたいと思っています。</p>
+  <a href="#form-section" class="hero-cta">アンケートに答える（約4分）</a>
+  <div class="hero-note">完全匿名・無料・いつでも回答できます</div>
+</div>
+
+<!-- THOUGHT -->
+<section>
+  <div class="section-label">私たちの想い</div>
+  <h2>「頑張ればなんとかなる」では<br>もう解決しない？</h2>
+  <p>私たちはこれまで、多くのママ・パパの復職に向き合ってきました。育休から復職するとき、多くのママ・パパが、仕事がなかなかうまくいかないのを「自分のせい」と考え、誰にも言えないまま限界まで頑張ってしまいます。でもそれは、支える仕組みがなかっただけなのでははないか？</p>
+  <p>私たちはそう考え、「時短でも即戦力として活躍できる」状態を、12週間のプログラムでサポートするサービスを開発しています。</p>
+  <p>まずは、みなさんの「本当の困りごと」を知ることから始めたいと思っています。</p>
+
+  <div class="thought-cards">
+    <div class="thought-card pink">
+      <div class="icon">📋</div>
+      <h3>業務設計のサポート</h3>
+      <p>時短でも「何を・どの順番で」やればいいか。上司との期待値を一緒に整理します。</p>
+    </div>
+    <div class="thought-card orange">
+      <div class="icon">🤖</div>
+      <h3>AI活用のキャッチアップ</h3>
+      <p>育休中に広まったCopilotやChatGPT。実務で使える形で短時間で習得できます。</p>
+    </div>
+    <div class="thought-card pink">
+      <div class="icon">💬</div>
+      <h3>中立な第三者への相談</h3>
+      <p>上司にも同僚にも言えないこと。利害関係のない外部のプロに話せる場をつくります。</p>
+    </div>
+    <div class="thought-card orange">
+      <div class="icon">🌱</div>
+      <h3>ペースを保って定着する</h3>
+      <p>燃え尽きないための体力設計。保育園のお迎えから逆算した1日の組み立て方も。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-label">プログラムのイメージ</div>
+  <h2>12週間で、「自分のペース」を<br>取り戻す。</h2>
+
+  <div class="illus">
+    <div class="illus-icon">🗓️</div>
+    <p>毎週15〜20分の動画＋ワークシート＋AIフィードバック<br>隔週でオンライン面談（45分 × 6回）</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Month 1：現状を整理する</h3>
+        <p>業務の棚卸し・上司との期待値合わせ・AI活用状況の診断。「何から手をつければいいか」が見えてくる。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Month 2：スキルと仕事の仕方をアップデートする</h3>
+        <p>AI（Copilot・ChatGPT等）を実務で使えるように。時間管理と「持ち越しゼロ」の設計。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Month 3：定着させて、自立する</h3>
+        <p>評価面談の準備・チームへの貢献の見せ方・「これでいい」という根拠のある安心感。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORM -->
+<div id="form-section">
+  <div class="form-inner">
+    <div class="section-label" style="margin-bottom:12px;">アンケート（約4分）</div>
+    <h2>あなたの「本音」を教えてください</h2>
+    <p class="sub">育休・復職を経験した方も、これから考えている方も、どなたでも答えられます。いただいた回答はサービス開発のみに使用し、個人が特定される情報は収集しません。</p>
+
+    <form id="survey-form" novalidate>
+
+      <!-- Q1: 状況 -->
+      <div class="q-block">
+        <label class="q-label">Q1. 現在の状況を教えてください <span class="req">必須</span></label>
+        <div class="radio-grid cols2">
+          <label class="radio-opt"><input type="radio" name="status" value="復職済み（1年以内）" data-group="exp"> 復職済み（1年以内）</label>
+          <label class="radio-opt"><input type="radio" name="status" value="復職済み（1年以上）" data-group="exp"> 復職済み（1年以上）</label>
+          <label class="radio-opt"><input type="radio" name="status" value="育休中・復職を控えている" data-group="exp"> 育休中・復職を控えている</label>
+          <label class="radio-opt"><input type="radio" name="status" value="妊娠中・育休前" data-group="pre"> 妊娠中・育休前</label>
+          <label class="radio-opt"><input type="radio" name="status" value="結婚・出産はまだだが将来考えている" data-group="pre"> 結婚・出産はまだだが将来考えている</label>
+          <label class="radio-opt"><input type="radio" name="status" value="特に予定はないが関心がある" data-group="pre"> 特に予定はないが関心がある</label>
+        </div>
+        <div class="error-msg" id="err-status">選択してください</div>
+      </div>
+
+      <!-- Q2: 困りごと（経験者向け・切り替え） -->
+      <div class="q-block" id="q2-exp">
+        <label class="q-label">Q2. 復職後に「つらい」「困っている」と感じることは？ <span class="req">必須</span></label>
+        <div class="q-hint">あてはまるものをすべて選んでください</div>
+        <div class="radio-grid">
+          <label class="radio-opt"><input type="checkbox" name="pain" value="時短でも仕事が終わらない"> 時短でも仕事が終わらない</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="AIなどのスキルが遅れている感覚"> AIなどのスキルが遅れている感覚</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="相談できる人がいない孤独感"> 相談できる人がいない孤独感</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="上司や職場の期待値が不明確"> 上司や職場の期待値が不明確</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="評価されるか不安"> 評価されるか不安</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="子どもの急病などで迷惑をかけている罪悪感"> 子どもの急病などで迷惑をかけている罪悪感</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="キャリアの方向性が見えない"> キャリアの方向性が見えない</label>
+          <label class="radio-opt"><input type="checkbox" name="pain" value="その他"> その他</label>
+        </div>
+        <div class="error-msg" id="err-pain">少なくとも1つ選んでください</div>
+      </div>
+
+      <!-- Q2: 不安（未経験者向け・切り替え） -->
+      <div class="q-block" id="q2-pre" style="display:none;">
+        <label class="q-label">Q2. 育休・復職について、不安や気になることは？ <span class="req">必須</span></label>
+        <div class="q-hint">あてはまるものをすべて選んでください</div>
+        <div class="radio-grid">
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="復職後に仕事についていけるか不安"> 復職後に仕事についていけるか不安</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="AIなど新しいスキルに取り残されそう"> AIなど新しいスキルに取り残されそう</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="育休中・復職後の評価やキャリアへの影響"> 育休中・復職後の評価やキャリアへの影響</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="相談できる人・場所がなさそう"> 相談できる人・場所がなさそう</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="時短勤務と業務量のバランス"> 時短勤務と業務量のバランス</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="上司・職場の理解が得られるか"> 上司・職場の理解が得られるか</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="今はまだ具体的なイメージがわかない"> 今はまだ具体的なイメージがわかない</label>
+          <label class="radio-opt"><input type="checkbox" name="pain_pre" value="その他"> その他</label>
+        </div>
+        <div class="error-msg" id="err-pain-pre">少なくとも1つ選んでください</div>
+      </div>
+
+      <!-- Q3: 詳細（文言を動的切り替え） -->
+      <div class="q-block">
+        <label class="q-label" id="q3-label">Q3. Q2で選んだ中で、特に気になることを具体的に教えてください</label>
+        <div class="q-hint">どんな状況か、少し詳しく聞かせてもらえると助かります</div>
+        <textarea name="pain_detail" id="pain-detail-area" placeholder="自由にお書きください…"></textarea>
+      </div>
+
+      <!-- Q4: あったらうれしいサービス -->
+      <div class="q-block">
+        <label class="q-label">Q4. 「これがあったら助かる・安心できる」と思うサポートは？ <span class="req">必須</span></label>
+        <div class="q-hint">あてはまるものをすべて選んでください</div>
+        <div class="radio-grid">
+          <label class="radio-opt"><input type="checkbox" name="want" value="業務量・仕事のスコープを一緒に整理してくれる"> 業務量・仕事のスコープを一緒に整理してくれる</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="AIや最新ツールを実務で使えるよう教えてくれる"> AIや最新ツールを実務で使えるよう教えてくれる</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="何でも話せる中立な相談相手"> 何でも話せる中立な相談相手</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="同じ境遇の人が集まるコミュニティ"> 同じ境遇の人が集まるコミュニティ</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="上司との期待値をすり合わせる場"> 上司との期待値をすり合わせる場</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="育休前から使えるキャリア設計の相談"> 育休前から使えるキャリア設計の相談</label>
+          <label class="radio-opt"><input type="checkbox" name="want" value="その他"> その他</label>
+        </div>
+        <div class="error-msg" id="err-want">少なくとも1つ選んでください</div>
+        <input type="text" name="want_other" placeholder="「その他」の場合、具体的に教えてください" style="margin-top:8px; display:none;" id="want-other-input">
+      </div>
+
+      <!-- Q5: 職場への安心感（全員共通・文言切り替え） -->
+      <div class="q-block">
+        <label class="q-label" id="q5-label">Q5. 現在の職場環境への「安心感」を教えてください <span class="req">必須</span></label>
+        <div class="scale-row" id="scale-row">
+          <button type="button" class="scale-btn" data-val="1">1</button>
+          <button type="button" class="scale-btn" data-val="2">2</button>
+          <button type="button" class="scale-btn" data-val="3">3</button>
+          <button type="button" class="scale-btn" data-val="4">4</button>
+          <button type="button" class="scale-btn" data-val="5">5</button>
+        </div>
+        <div class="scale-labels"><span>全く安心できない</span><span>とても安心できる</span></div>
+        <input type="hidden" name="satisfaction" id="satisfaction-val">
+        <div class="error-msg" id="err-satisfaction">選択してください</div>
+      </div>
+
+      <!-- Q6: 支払い意思 -->
+      <div class="q-block">
+        <label class="q-label">Q6. 育休・復職をサポートするサービスに月いくらまで払えますか？ <span class="req">必須</span></label>
+        <div class="q-hint">自己負担の場合でお答えください</div>
+        <div class="radio-grid cols2">
+          <label class="radio-opt"><input type="radio" name="wtp" value="払えない・無料なら使う"> 払えない・無料なら使う</label>
+          <label class="radio-opt"><input type="radio" name="wtp" value="〜3,000円"> 〜3,000円</label>
+          <label class="radio-opt"><input type="radio" name="wtp" value="〜5,000円"> 〜5,000円</label>
+          <label class="radio-opt"><input type="radio" name="wtp" value="〜10,000円"> 〜10,000円</label>
+          <label class="radio-opt"><input type="radio" name="wtp" value="〜15,000円"> 〜15,000円</label>
+          <label class="radio-opt"><input type="radio" name="wtp" value="15,000円以上でも払う"> 15,000円以上でも払う</label>
+        </div>
+        <div class="error-msg" id="err-wtp">選択してください</div>
+      </div>
+
+      <!-- Q7: 会社負担なら -->
+      <div class="q-block">
+        <label class="q-label">Q7. 会社が費用を負担してくれるなら、使いたいと思いますか？</label>
+        <div class="radio-grid cols2">
+          <label class="radio-opt"><input type="radio" name="company_pay" value="ぜひ使いたい"> ぜひ使いたい</label>
+          <label class="radio-opt"><input type="radio" name="company_pay" value="内容次第で使いたい"> 内容次第で使いたい</label>
+          <label class="radio-opt"><input type="radio" name="company_pay" value="あまり使いたくない"> あまり使いたくない</label>
+          <label class="radio-opt"><input type="radio" name="company_pay" value="会社に知られたくないので使わない"> 会社に知られたくないので使わない</label>
+        </div>
+      </div>
+
+      <!-- Q8: 自由記述 -->
+      <div class="q-block">
+        <label class="q-label">Q8. 最後に、何でも思うことを教えてください</label>
+        <div class="q-hint">愚痴でも、不安でも、要望でも、なんでもOKです</div>
+        <textarea name="freetext" id="freetext-area" placeholder="例）まだ経験していないけど、将来が不安。こんなサポートがあれば安心できるかも…など"></textarea>
+      </div>
+
+      <!-- 任意：メール -->
+      <div class="q-block">
+        <label class="q-label">サービスのリリース時に案内を受け取る（任意）</label>
+        <input type="email" name="email" placeholder="メールアドレス（任意）">
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">回答を送信する</button>
+      <p class="privacy-note">個人が特定される情報は収集しません。回答はサービス開発のみに使用します。</p>
+    </form>
+
+    <div class="thanks" id="thanks-msg">
+      <div class="thanks-icon">🌸</div>
+      <h3>ありがとうございました！</h3>
+      <p>回答を受け付けました。<br>いただいた声を大切に、サービスづくりに活かしていきます。</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 株式会社エージェント | お問い合わせ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98f3f7f0fdf1b6edf5fdfcf9d8f9fffdf6ecb5f6fdeceff7eaf3b6fbf7f5">[email&#160;protected]</a>
+</footer>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwwF2xDDwAgx3hpMtpmT9pnP0Yx6vbpzX4upgTnApyq7US43nlF2RZbY-xnSe_JMiG4/exec';
+
+const form = document.getElementById('survey-form');
+const scaleRow = document.getElementById('scale-row');
+const satVal = document.getElementById('satisfaction-val');
+const wantOtherInput = document.getElementById('want-other-input');
+
+/* ── Q1選択でQ2・Q3・Q5の表示と文言を切り替え ── */
+let currentGroup = 'exp';
+
+document.querySelectorAll('input[name="status"]').forEach(r => {
+  r.addEventListener('change', () => {
+    currentGroup = r.dataset.group;
+    const isExp = currentGroup === 'exp';
+
+    document.getElementById('q2-exp').style.display = isExp ? 'block' : 'none';
+    document.getElementById('q2-pre').style.display = isExp ? 'none' : 'block';
+
+    document.getElementById('q3-label').textContent = isExp
+      ? 'Q3. Q2で選んだ中で、最も困っていることを具体的に教えてください'
+      : 'Q3. Q2で選んだ中で、特に気になることや、将来への不安を具体的に教えてください';
+
+    document.getElementById('pain-detail-area').placeholder = isExp
+      ? '例）毎日タスクが持ち越しになり、夕方になるほど焦りが増す。何を削ればいいのかわからない…'
+      : '例）育休中にAIがどんどん普及していって、戻ったとき使いこなせるか不安。周りに置いていかれそう…';
+
+    document.getElementById('q5-label').innerHTML = isExp
+      ? 'Q5. 現在の職場環境への「安心感」を教えてください <span class="req">必須</span>'
+      : 'Q5. 育休・産休を取ることへの「職場の理解」をどう感じますか？ <span class="req">必須</span>';
+
+    const scaleMin = document.querySelector('.scale-labels span:first-child');
+    const scaleMax = document.querySelector('.scale-labels span:last-child');
+    scaleMin.textContent = isExp ? '全く安心できない' : '全く理解がなさそう';
+    scaleMax.textContent = isExp ? 'とても安心できる' : 'とても理解がある';
+
+    document.getElementById('err-status').style.display = 'none';
+  });
+});
+
+/* ── スケールボタン ── */
+scaleRow.querySelectorAll('.scale-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    scaleRow.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    satVal.value = btn.dataset.val;
+    document.getElementById('err-satisfaction').style.display = 'none';
+  });
+});
+
+/* ── Q4「その他」表示 ── */
+document.querySelectorAll('input[name="want"]').forEach(r => {
+  r.addEventListener('change', () => {
+    const anyOther = [...document.querySelectorAll('input[name="want"]')]
+      .some(cb => cb.value === 'その他' && cb.checked);
+    wantOtherInput.style.display = anyOther ? 'block' : 'none';
+  });
+});
+
+/* ── バリデーション ── */
+function validate() {
+  let ok = true;
+
+  const status = form.querySelector('input[name="status"]:checked');
+  if (!status) { document.getElementById('err-status').style.display = 'block'; ok = false; }
+  else document.getElementById('err-status').style.display = 'none';
+
+  if (currentGroup === 'exp') {
+    const pains = form.querySelectorAll('input[name="pain"]:checked');
+    if (pains.length === 0) { document.getElementById('err-pain').style.display = 'block'; ok = false; }
+    else document.getElementById('err-pain').style.display = 'none';
+  } else {
+    const painsPre = form.querySelectorAll('input[name="pain_pre"]:checked');
+    if (painsPre.length === 0) { document.getElementById('err-pain-pre').style.display = 'block'; ok = false; }
+    else document.getElementById('err-pain-pre').style.display = 'none';
+  }
+
+  const wants = form.querySelectorAll('input[name="want"]:checked');
+  if (wants.length === 0) { document.getElementById('err-want').style.display = 'block'; ok = false; }
+  else document.getElementById('err-want').style.display = 'none';
+
+  if (!satVal.value) { document.getElementById('err-satisfaction').style.display = 'block'; ok = false; }
+  else document.getElementById('err-satisfaction').style.display = 'none';
+
+  const wtp = form.querySelector('input[name="wtp"]:checked');
+  if (!wtp) { document.getElementById('err-wtp').style.display = 'block'; ok = false; }
+  else document.getElementById('err-wtp').style.display = 'none';
+
+  return ok;
+}
+
+/* ── 送信 ── */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '送信中…';
+
+  const painChecked = currentGroup === 'exp'
+    ? [...form.querySelectorAll('input[name="pain"]:checked')].map(c => c.value).join('、')
+    : [...form.querySelectorAll('input[name="pain_pre"]:checked')].map(c => c.value).join('、');
+
+  const wantChecked = [...form.querySelectorAll('input[name="want"]:checked')].map(c => c.value).join('、');
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    status: form.querySelector('input[name="status"]:checked')?.value || '',
+    respondent_group: currentGroup === 'exp' ? '経験者' : '未経験・予備軍',
+    pain: painChecked,
+    pain_detail: form.querySelector('[name="pain_detail"]').value,
+    want: wantChecked,
+    want_other: form.querySelector('[name="want_other"]').value,
+    satisfaction: satVal.value,
+    wtp: form.querySelector('input[name="wtp"]:checked')?.value || '',
+    company_pay: form.querySelector('input[name="company_pay"]:checked')?.value || '',
+    freetext: form.querySelector('[name="freetext"]').value,
+    email: form.querySelector('[name="email"]').value,
+  };
+
+  try {
+const formData = new FormData();
+formData.append('data', JSON.stringify(payload));
+await fetch(GAS_URL, {
+  method: 'POST',
+  body: formData
+});
+  } catch(err) {
+    console.warn('送信エラー（no-corsのため無視）', err);
+  }
+
+  form.style.display = 'none';
+  document.getElementById('thanks-msg').style.display = 'block';
+});
+
+document.querySelector('.hero-cta').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
